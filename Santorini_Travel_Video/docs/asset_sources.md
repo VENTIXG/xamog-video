@@ -19,6 +19,21 @@
 Δεν χρησιμοποιήθηκε κανένας ανεπίσημος scraper, καμία παράκαμψη CAPTCHA/Cloudflare
 και καμία «μαντεμένη» διεύθυνση αρχείου.
 
+## Δεύτερη προσπάθεια (Φάση 2) — Wikimedia Commons
+
+Οι σελίδες αναζήτησης του Commons (HTML) λειτούργησαν. Βρέθηκαν τα εξής
+αρχεία, αλλά η λήψη από το `upload.wikimedia.org` απαντά επίσης **429 Too Many
+Requests**, οπότε δεν κατέβηκε κανένα:
+
+| Αρχείο Commons | Περιεχόμενο / κατηγορία | Άδεια | Ανάλυση, διάρκεια | Καταλληλότητα |
+| --- | --- | --- | --- | --- |
+| [Blue Star Delos 1.webm](https://commons.wikimedia.org/wiki/File:Blue_Star_Delos_1.webm) | Πλοίο στο λιμάνι Αθηνιός (Σαντορίνη) | CC BY-SA 4.0 | 1280×720, 24 s | πιθανό πλάνο λιμανιού |
+| [Blue Star Delos 2.webm](https://commons.wikimedia.org/wiki/File:Blue_Star_Delos_2.webm) | Πλοίο στο λιμάνι Αθηνιός (Σαντορίνη) | CC BY-SA 4.0 | 1280×720, 40 s | πιθανό πλάνο λιμανιού |
+| [Les chats de l'ile de Santorin](https://commons.wikimedia.org/wiki/File:Les_chats_de_l%27ile_de_Santorin_-_The_cats_of_Santorini_Island.webm) | Γάτες της Σαντορίνης (μοντάζ) | CC BY 3.0 | 1280×720, 3:05 | πιθανά πλάνα δρόμων/λεπτομερειών |
+| [Prehistoric Town of Akrotiri, Greece](https://commons.wikimedia.org/wiki/File:Prehistoric_Town_of_Akrotiri_,_Greece.webm) | Ακρωτήρι (Le Monde en Vidéo), με μουσική | CC BY 3.0 | 3840×2160, 3:39 | να ελεγχθεί |
+| [Zero-project - Santorini (HD 1080)](https://commons.wikimedia.org/wiki/File:Zero-project_-_Santorini_(HD_1080).webm) | Μουσικό βίντεο «Santorini» (2008) | CC BY 4.0 | 1920×1080, 3:39 | άγνωστο αν είναι πραγματικό footage |
+| ~~Oia monastery 122014.webm~~ | **Μονή της Oia στην Ισπανία (Γαλικία)** | CC BY-SA 3.0 | 3840×2160 | **ΑΠΟΡΡΙΠΤΕΤΑΙ — δεν είναι Σαντορίνη** |
+
 ## Υποψήφια πλάνα (προεπιλεγμένα από τον χρήστη)
 
 Τοπικό όνομα αρχείου = όνομα με το οποίο πρέπει να αποθηκευτεί το **πρωτότυπο**
