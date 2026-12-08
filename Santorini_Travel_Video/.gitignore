@@ -12,7 +12,7 @@ public/assets/footage/processed/*
 previews/*.mp4
 previews/footage_check/
 previews/inspect_*/
-output/*.mp4
+output/**/*.mp4
 
 # Παράδοση και QA (μεγάλα αρχεία)
 FINAL_SUBMISSION/
