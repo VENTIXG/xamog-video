@@ -1,0 +1,15 @@
+node_modules
+dist
+build
+.DS_Store
+.env
+out
+
+# Μεγάλα αρχεία πολυμέσων: δεν μπαίνουν στο git
+public/assets/footage/original/*
+public/assets/footage/processed/*
+!public/assets/footage/**/.gitkeep
+previews/*.mp4
+previews/footage_check/
+previews/inspect_*/
+output/*.mp4
