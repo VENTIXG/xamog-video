@@ -1,0 +1,6 @@
+shot01	before	lavfi.signalstats.YAVG=122.932	lavfi.signalstats.SATAVG=31.8069	
+shot01	after	lavfi.signalstats.YAVG=111.495	lavfi.signalstats.SATAVG=28.1742	
+shot05	before	lavfi.signalstats.YAVG=128.047	lavfi.signalstats.SATAVG=37.8127	
+shot05	after	lavfi.signalstats.YAVG=122.854	lavfi.signalstats.SATAVG=35.4824	
+shot06	before	lavfi.signalstats.YAVG=83.4848	lavfi.signalstats.SATAVG=9.47277	
+shot06	after	lavfi.signalstats.YAVG=79.4197	lavfi.signalstats.SATAVG=10.9143	
