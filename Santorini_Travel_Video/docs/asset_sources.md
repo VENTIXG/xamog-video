@@ -1,75 +1,55 @@
 # Πηγές υλικού (footage) — SANTORINI · A Greek Escape
 
-> **Κατάσταση: ΔΕΝ ΕΧΕΙ ΓΙΝΕΙ ΑΚΟΜΗ ΛΗΨΗ ΥΛΙΚΟΥ (BLOCKED).**
-> Ο φάκελος `public/assets/footage/original/` είναι κενός. Δεν υπάρχει κανένα
-> πλάνο, placeholder ή συνθετικό υλικό στο production edit.
-> Οι στήλες «Δημιουργός», «Codec / ανάλυση / fps / διάρκεια» συμπληρώνονται
-> **μόνο** από τα πραγματικά δεδομένα (Pexels API / σελίδα πηγής και ffprobe)
-> μετά τη λήψη — δεν έχουν συμπληρωθεί με εικασίες.
+Όλα τα πλάνα είναι **πραγματικά βίντεο κάμερας/drone** από το Pexels.
+Τα αρχεία τα κατέβασε ο χρήστης από το Pexels (8/12/2026) και τα ανέβασε στο
+περιβάλλον εργασίας. Από το περιβάλλον αυτό οι σελίδες του Pexels δεν ήταν
+προσβάσιμες (Cloudflare), οπότε **ο δημιουργός και ο τίτλος σελίδας δεν
+επαληθεύτηκαν** εδώ. Τα ονόματα αρχείων έχουν τη μορφή των λήψεων του Pexels
+(`<ID>_<πλάτος>_<ύψος>_<fps>fps.mp4` ή `<ID>-hd_…`) και περιέχουν τον αριθμό
+(ID) του βίντεο. Η σελίδα κάθε βίντεο ανοίγει με `https://www.pexels.com/video/<ID>/`.
 
-## Γιατί δεν έγινε λήψη (8/12/2026)
+**Άδεια:** Pexels License — https://www.pexels.com/license/
+Επιτρέπεται δωρεάν χρήση και τροποποίηση, και η αναφορά δημιουργού δεν είναι
+υποχρεωτική (εδώ γίνεται για διαφάνεια). Δεν επιτρέπεται η πώληση αναλλοίωτων
+αντιγράφων ή η αναδιανομή τους σε πλατφόρμες stock.
 
-| Πηγή | Τι δοκιμάστηκε | Αποτέλεσμα |
-| --- | --- | --- |
-| Σελίδες pexels.com / pixabay.com | Αίτημα HTTP από το cloud περιβάλλον | Cloudflare «Just a moment…» (bot challenge) — δεν παρακάμφθηκε |
-| Pexels API (`api.pexels.com`) | Επίσημο API | 401 «Invalid API key» — δεν υπάρχει διαθέσιμο κλειδί API |
-| Pixabay API | — | Απαιτεί κλειδί API (παράμετρος `key`) — δεν υπάρχει |
-| Wikimedia Commons API | Αναζήτηση `Santorini filetype:video` | 429 Too Many Requests (rate limit) σε κάθε προσπάθεια — δεν παρακάμφθηκε |
+## Επιλεγμένο υλικό (7 πλάνα)
 
-Δεν χρησιμοποιήθηκε κανένας ανεπίσημος scraper, καμία παράκαμψη CAPTCHA/Cloudflare
-και καμία «μαντεμένη» διεύθυνση αρχείου.
-
-## Δεύτερη προσπάθεια (Φάση 2) — Wikimedia Commons
-
-Οι σελίδες αναζήτησης του Commons (HTML) λειτούργησαν. Βρέθηκαν τα εξής
-αρχεία, αλλά η λήψη από το `upload.wikimedia.org` απαντά επίσης **429 Too Many
-Requests**, οπότε δεν κατέβηκε κανένα:
-
-| Αρχείο Commons | Περιεχόμενο / κατηγορία | Άδεια | Ανάλυση, διάρκεια | Καταλληλότητα |
-| --- | --- | --- | --- | --- |
-| [Blue Star Delos 1.webm](https://commons.wikimedia.org/wiki/File:Blue_Star_Delos_1.webm) | Πλοίο στο λιμάνι Αθηνιός (Σαντορίνη) | CC BY-SA 4.0 | 1280×720, 24 s | πιθανό πλάνο λιμανιού |
-| [Blue Star Delos 2.webm](https://commons.wikimedia.org/wiki/File:Blue_Star_Delos_2.webm) | Πλοίο στο λιμάνι Αθηνιός (Σαντορίνη) | CC BY-SA 4.0 | 1280×720, 40 s | πιθανό πλάνο λιμανιού |
-| [Les chats de l'ile de Santorin](https://commons.wikimedia.org/wiki/File:Les_chats_de_l%27ile_de_Santorin_-_The_cats_of_Santorini_Island.webm) | Γάτες της Σαντορίνης (μοντάζ) | CC BY 3.0 | 1280×720, 3:05 | πιθανά πλάνα δρόμων/λεπτομερειών |
-| [Prehistoric Town of Akrotiri, Greece](https://commons.wikimedia.org/wiki/File:Prehistoric_Town_of_Akrotiri_,_Greece.webm) | Ακρωτήρι (Le Monde en Vidéo), με μουσική | CC BY 3.0 | 3840×2160, 3:39 | να ελεγχθεί |
-| [Zero-project - Santorini (HD 1080)](https://commons.wikimedia.org/wiki/File:Zero-project_-_Santorini_(HD_1080).webm) | Μουσικό βίντεο «Santorini» (2008) | CC BY 4.0 | 1920×1080, 3:39 | άγνωστο αν είναι πραγματικό footage |
-| ~~Oia monastery 122014.webm~~ | **Μονή της Oia στην Ισπανία (Γαλικία)** | CC BY-SA 3.0 | 3840×2160 | **ΑΠΟΡΡΙΠΤΕΤΑΙ — δεν είναι Σαντορίνη** |
-
-## Υποψήφια πλάνα (προεπιλεγμένα από τον χρήστη)
-
-Τοπικό όνομα αρχείου = όνομα με το οποίο πρέπει να αποθηκευτεί το **πρωτότυπο**
-στο `public/assets/footage/original/`.
-
-| # | Προτεινόμενη θέση | Σελίδα πηγής | Asset ID | Αναμενόμενη άδεια | Τοπικό αρχείο |
-| --- | --- | --- | --- | --- | --- |
-| 01 | Shot 01 — εναρκτήριο drone καλντέρας | https://www.pexels.com/video/caldera-drone-flight-on-santorini-20307679/ | Pexels 20307679 | Pexels License | `pexels_20307679.mp4` |
-| 02 | Shot 02 — Οία, αρχιτεκτονική | https://www.pexels.com/video/stunning-aerial-view-of-oia-santorini-s-iconic-architecture-32320844/ | Pexels 32320844 | Pexels License | `pexels_32320844.mp4` |
-| 03 | Shot 03 — στενά (ground level) | https://www.pexels.com/video/strolling-through-santorini-s-charming-streets-32329161/ | Pexels 32329161 | Pexels License | `pexels_32329161.mp4` |
-| 04 | Shot 04 — σοκάκι με λουλούδια | https://www.pexels.com/video/charming-mediterranean-alley-with-floral-arch-32320635/ | Pexels 32320635 | Pexels License | `pexels_32320635.mp4` |
-| 05 | Εφεδρικό — Κάστρο Οίας | https://www.pexels.com/video/castle-on-oia-santorini-20640359/ | Pexels 20640359 | Pexels License | `pexels_20640359.mp4` |
-| 06 | Shot 06 — λιμάνι | https://pixabay.com/videos/port-santorini-sea-caldera-124393/ | Pixabay 124393 | Pixabay Content License | `pixabay_124393.mp4` |
-| 07 | Εφεδρικό — Αμμούδι, ηλιοβασίλεμα | https://www.pexels.com/video/charming-sunset-view-of-amoudi-santorini-34712471/ | Pexels 34712471 | Pexels License | `pexels_34712471.mp4` |
-| 08 | Shot 08 — ηλιοβασίλεμα Οίας | https://www.pexels.com/video/stunning-santorini-sunset-over-oia-s-white-houses-32558787/ | Pexels 32558787 | Pexels License | `pexels_32558787.mp4` |
-| 09 | Shot 07 — άνθρωποι στο ηλιοβασίλεμα | https://www.pexels.com/video/people-celebrating-the-sunset-in-santorini-6554524/ | Pexels 6554524 | Pexels License | `pexels_6554524.mp4` |
-| 10 | Εφεδρικό — timelapse ηλιοβασιλέματος | https://www.pexels.com/video/breathtaking-timelapse-of-santorini-at-sunset-33410459/ | Pexels 33410459 | Pexels License | `pexels_33410459.mp4` |
-| 11 | Shot 05 — καλντέρα | https://www.pexels.com/video/santorini-caldera-28528003/ | Pexels 28528003 | Pexels License | `pexels_28528003.mp4` |
-| 12 | Εφεδρικό — χωριό στον γκρεμό | https://www.pexels.com/video/drone-view-of-santorini-s-cliffside-village-37902026/ | Pexels 37902026 | Pexels License | `pexels_37902026.mp4` |
-
-Άδειες (να επιβεβαιωθούν στη σελίδα κάθε αρχείου κατά τη λήψη):
-- Pexels License: https://www.pexels.com/license/
-- Pixabay Content License: https://pixabay.com/service/license-summary/
-
-Η αντιστοίχιση σε πλάνα είναι **προσωρινή**: θα επιβεβαιωθεί ή θα αλλάξει μετά
-τον έλεγχο του πραγματικού περιεχομένου (contact sheet), της ανάλυσης, της
-διάρκειας και της δυνατότητας κάθετου κάδρου.
-
-## Επιλεγμένο υλικό (συμπληρώνεται μετά τη λήψη)
-
-| Πλάνο | Τοπικό αρχείο | Δημιουργός | Πηγή | Άδεια | Codec | Ανάλυση | fps | Διάρκεια | Μέγεθος | Τοποθεσία |
+| Πλάνο | Τοπικό αρχείο (original/) | Pexels ID / σελίδα | Δημιουργός | Codec | Ανάλυση | fps | Διάρκεια | Μέγεθος | SHA-256 (16) | Τι δείχνει (οπτικός έλεγχος) |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | — | — | — | — | — |
+| 1 | `pexels_20307679-hd_1920_1080_30fps.mp4` | [20307679](https://www.pexels.com/video/caldera-drone-flight-on-santorini-20307679/) «Caldera drone flight on Santorini» | δεν επαληθεύτηκε | H.264 | 1920×1080 | 29,97 | 30,08 s | 21 MB | 7800bd6701244820 | Drone κατά μήκος της καλντέρας· Φηρά στο χείλος του γκρεμού, σκαλοπάτια, Αιγαίο |
+| 2 | `pexels_13786200_3840_2160_60fps.mp4` | [13786200](https://www.pexels.com/video/13786200/) | δεν επαληθεύτηκε | H.264 | 3840×2160 | 59,94 | 6,14 s | 23 MB | 622a970a372bf4a5 | Drone πάνω από λευκό κυκλαδίτικο χωριό στην καλντέρα (μπλε τρούλος) — πιθανώς Οία/Ημεροβίγλι |
+| 3 | `pexels_13790152_2160_3840_24fps.mp4` | [13790152](https://www.pexels.com/video/13790152/) | δεν επαληθεύτηκε | H.264 | 2160×3840 (κάθετο) | 24 | 5,75 s | 18 MB | e7d2358be77c025e | Εμπορικό πλακόστρωτο στενό με καμάρα, μαγαζιά, περαστικοί |
+| 4 | `pexels_13785802_2160_3840_24fps.mp4` | [13785802](https://www.pexels.com/video/13785802/) | δεν επαληθεύτηκε | H.264 | 2160×3840 (κάθετο) | 24 | 5,75 s | 22 MB | 661082044d7bbf18 | Στενό σοκάκι με βουκαμβίλια, γαλάζια πόρτα και παράθυρο |
+| 5 | `pexels_20640359-hd_1920_1080_30fps.mp4` | [20640359](https://www.pexels.com/video/castle-on-oia-santorini-20640359/) «Castle on Oia, Santorini» | δεν επαληθεύτηκε | H.264 | 1920×1080 | 29,97 | 23,47 s | 17 MB | 573dab8a72df810d | Drone στα ερείπια του κάστρου της Οίας, καλντέρα, λευκά σπίτια |
+| 6 | `pexels_6554524-hd_1920_1080_25fps.mp4` | [6554524](https://www.pexels.com/video/people-celebrating-the-sunset-in-santorini-6554524/) «People celebrating the sunset in Santorini» | δεν επαληθεύτηκε | H.264 | 1920×1080 | 25 | 15,49 s | 10 MB | 4fcee92511d5dc1c | Σούρουπο στην Οία· κόσμος στο κάστρο περιμένει το ηλιοβασίλεμα, φωτισμένα σπίτια |
+| 7 | `pexels_13884214_3840_2160_24fps.mp4` | [13884214](https://www.pexels.com/video/13884214/) | δεν επαληθεύτηκε | H.264 | 3840×2160 | 24 | 9,50 s | 19 MB | df59e1e6dc2c1e4e | Ηλιοβασίλεμα πάνω από την Οία με τους ανεμόμυλους |
+
+Έλεγχοι για κάθε αρχείο (`scripts/verify-footage.sh`, ffprobe + πλήρης
+αποκωδικοποίηση + contact sheet):
+
+- Όλα είναι έγκυρα MP4/H.264 και αποκωδικοποιούνται χωρίς σφάλματα.
+- Όλα έχουν πραγματική κίνηση: η μέση διαφορά ανάμεσα σε διαδοχικά καρέ είναι
+  0,34–3,43 (κλίμακα 0–255) και κανένα καρέ δεν είναι στατικό. Δεν πρόκειται για
+  φωτογραφίες με κίνηση.
+- Δεν φαίνεται watermark.
+- Τα τοπία (καλντέρα, Φηρά, κάστρο και ανεμόμυλοι της Οίας) αναγνωρίζονται ως
+  Σαντορίνη. Για τα πλάνα 3 και 4, η ακριβής τοποθεσία στο νησί δεν μπορεί να
+  επιβεβαιωθεί μόνο από την εικόνα.
+- Τα 7 πλάνα προέρχονται από 7 **διαφορετικά** αρχεία. Κανένα δεν είναι
+  επανάληψη ή άλλο κάδρο του ίδιου πλάνου.
+
+## Μη χρησιμοποιημένα υποψήφια
+
+Pexels 32320844, 32329161, 32320635, 28528003, 32558787, 34712471, 33410459,
+37902026 και Pixabay 124393 (λιμάνι). Δεν έγινε λήψη τους, οπότε το βίντεο **δεν
+έχει πλάνο λιμανιού**.
+
+Wikimedia Commons: δεν κατέβηκε κανένα αρχείο, γιατί απαντούσε 429 (όριο
+αιτημάτων). Το «Oia monastery 122014.webm» **απορρίφθηκε**, γιατί δείχνει την
+Oia της **Ισπανίας** και όχι τη Σαντορίνη.
 
 ## Μουσική
 
-Δεν χρησιμοποιείται μουσική (προαιρετική κατά την εκφώνηση). Οι πηγές
-αδειοδοτημένης μουσικής (π.χ. Pixabay Music) ήταν επίσης μη προσβάσιμες από το
-περιβάλλον εργασίας.
+Δεν υπάρχει μουσική. Είναι προαιρετική κατά την εκφώνηση και καμία νόμιμη
+πηγή μουσικής δεν ήταν προσβάσιμη. Τα βίντεο εξάγονται χωρίς κανάλι ήχου.

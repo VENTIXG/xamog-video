@@ -1,6 +1,6 @@
 import '@fontsource/cormorant-garamond/400.css';
 import '@fontsource/cormorant-garamond/500.css';
-import '@fontsource/montserrat/400.css';
+import '@fontsource/montserrat/500.css';
 import {AbsoluteFill, Easing, interpolate, useCurrentFrame} from 'remotion';
 import {COLORS, FONTS, type Format} from '../config';
 
@@ -32,56 +32,67 @@ export const OpeningTitle: React.FC<{format: Format}> = ({format}) => {
 	});
 
 	return (
-		<AbsoluteFill
-			style={{
-				justifyContent: 'center',
-				alignItems: 'center',
-				color: COLORS.text,
-				textAlign: 'center',
-				// Στο κάθετο λίγο πάνω από το κέντρο, μακριά από τα UI των εφαρμογών
-				paddingBottom: portrait ? 260 : 0,
-			}}
-		>
-			<div
+		<>
+			{/* Διακριτικό σκούρο φόντο για αναγνωσιμότητα πάνω σε φωτεινό footage */}
+			<AbsoluteFill
 				style={{
-					fontFamily: FONTS.title,
-					fontWeight: 500,
-					fontSize: portrait ? 124 : 170,
-					letterSpacing: portrait ? '0.16em' : '0.22em',
-					// αντιστάθμιση του letter-spacing στο τελευταίο γράμμα
-					marginRight: portrait ? '-0.16em' : '-0.22em',
-					lineHeight: 1,
 					opacity: titleOpacity,
-					translate: `0 ${rise}px`,
-					textShadow,
+					background: portrait
+						? 'radial-gradient(ellipse 80% 16% at 50% 43%, rgba(8,16,28,0.45) 0%, rgba(8,16,28,0) 100%)'
+						: 'radial-gradient(ellipse 46% 30% at 50% 50%, rgba(8,16,28,0.4) 0%, rgba(8,16,28,0) 100%)',
 				}}
-			>
-				SANTORINI
-			</div>
-			<div
+			/>
+			<AbsoluteFill
 				style={{
-					fontFamily: FONTS.subtitle,
-					fontWeight: 400,
-					fontSize: portrait ? 36 : 42,
-					letterSpacing: '0.35em',
-					marginRight: '-0.35em',
-					textTransform: 'uppercase',
-					marginTop: portrait ? 34 : 30,
-					opacity: subOpacity,
-					textShadow,
+					justifyContent: 'center',
+					alignItems: 'center',
+					color: COLORS.text,
+					textAlign: 'center',
+					// Στο κάθετο λίγο πάνω από το κέντρο, μακριά από τα UI των εφαρμογών
+					paddingBottom: portrait ? 260 : 0,
 				}}
 			>
-				A Greek Escape
-			</div>
-		</AbsoluteFill>
+				<div
+					style={{
+						fontFamily: FONTS.title,
+						fontWeight: 500,
+						fontSize: portrait ? 124 : 170,
+						letterSpacing: portrait ? '0.16em' : '0.22em',
+						// αντιστάθμιση του letter-spacing στο τελευταίο γράμμα
+						marginRight: portrait ? '-0.16em' : '-0.22em',
+						lineHeight: 1,
+						opacity: titleOpacity,
+						translate: `0 ${rise}px`,
+						textShadow,
+					}}
+				>
+					SANTORINI
+				</div>
+				<div
+					style={{
+						fontFamily: FONTS.subtitle,
+						fontWeight: 500,
+						fontSize: portrait ? 38 : 42,
+						letterSpacing: '0.35em',
+						marginRight: '-0.35em',
+						textTransform: 'uppercase',
+						marginTop: portrait ? 34 : 30,
+						opacity: subOpacity,
+						textShadow,
+					}}
+				>
+					A Greek Escape
+				</div>
+			</AbsoluteFill>
+		</>
 	);
 };
 
 /** Τίτλος κλεισίματος: Santorini, Greece (καρέ σχετικά με την αρχή του). */
-export const ClosingTitle: React.FC<{format: Format; durationInFrames: number}> = ({
-	format,
-	durationInFrames,
-}) => {
+export const ClosingTitle: React.FC<{
+	format: Format;
+	durationInFrames: number;
+}> = ({format, durationInFrames}) => {
 	const frame = useCurrentFrame();
 	const portrait = format === 'portrait';
 	const opacity = fadeInOut(
@@ -93,27 +104,38 @@ export const ClosingTitle: React.FC<{format: Format; durationInFrames: number}> 
 	);
 
 	return (
-		<AbsoluteFill
-			style={{
-				justifyContent: 'flex-end',
-				alignItems: 'center',
-				paddingBottom: portrait ? 420 : 120,
-				color: COLORS.text,
-			}}
-		>
-			<div
+		<>
+			<AbsoluteFill
 				style={{
-					fontFamily: FONTS.title,
-					fontStyle: 'normal',
-					fontWeight: 400,
-					fontSize: portrait ? 96 : 84,
-					letterSpacing: '0.08em',
 					opacity,
-					textShadow,
+					background: portrait
+						? 'radial-gradient(ellipse 70% 9% at 50% 21.5%, rgba(8,16,28,0.3) 0%, rgba(8,16,28,0) 100%)'
+						: 'linear-gradient(to top, rgba(8,16,28,0.45) 0%, rgba(8,16,28,0) 32%)',
+				}}
+			/>
+			<AbsoluteFill
+				style={{
+					// Κάθετο: στον καθαρό ουρανό του ηλιοβασιλέματος · Οριζόντιο: κάτω
+					justifyContent: portrait ? 'flex-start' : 'flex-end',
+					alignItems: 'center',
+					paddingTop: portrait ? 360 : 0,
+					paddingBottom: portrait ? 0 : 110,
+					color: COLORS.text,
 				}}
 			>
-				Santorini, Greece
-			</div>
-		</AbsoluteFill>
+				<div
+					style={{
+						fontFamily: FONTS.title,
+						fontWeight: 500,
+						fontSize: portrait ? 96 : 84,
+						letterSpacing: '0.08em',
+						opacity,
+						textShadow,
+					}}
+				>
+					Santorini, Greece
+				</div>
+			</AbsoluteFill>
+		</>
 	);
 };

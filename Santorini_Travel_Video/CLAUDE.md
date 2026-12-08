@@ -33,4 +33,5 @@
   `REMOTION_GL=vulkan`.
 - Το έτοιμο `vignette()` του @remotion/effects βγάζει μαύρο σε κάθε backend εδώ·
   γι' αυτό υπάρχει το `src/effects/softVignette.ts` (Canvas 2D).
-- Full render landscape 54 s σε μισή ανάλυση: ~12 λεπτά.
+- Full render 1920×1080 με πραγματικό 4K footage: ~50 λεπτά ανά σύνθεση (4 πυρήνες).
+- Οι πηγές 24 fps επιταχύνονται σε 25 fps (setpts) — όχι διπλά καρέ· η πηγή 60 fps → 50 fps για slow motion 0.5×.

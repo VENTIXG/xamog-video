@@ -10,14 +10,15 @@ out=previews/inspect_$name
 mkdir -p "$out"
 
 # Καρέ (από src/timeline.ts — βλ. docs/editing_timeline.md):
-#  τίτλος 60/120 · πλάνα στη μέση · μεταβάσεις αρχή/μέση/τέλος · hard cuts 354|355 και 679|680
-#  T1 fade 165-179 · T2 slide 495-509 · T3 fade 855-864 · T4 dip 995-1014 · T5 fade 1175-1189
-FRAMES="60 90 120 165 172 179 260 354 355 430 495 502 509 590 679 680 760 855 860 864 935 995 1005 1014 1090 1175 1182 1189 1260 1320 1349"
+#  τίτλος 60/120 · μέση κάθε πλάνου · hard cut 459|460
+#  T1 dissolve 230-244 · T2 slide 580-594 · T3 dissolve 700-714
+#  T4 dip to black 920-939 · T5 dissolve 1125-1144 · τελικός τίτλος/fade 1290-1349
+FRAMES="60 120 180 230 237 244 345 459 460 527 580 587 594 650 700 707 714 820 920 930 939 1030 1125 1135 1144 1200 1290 1330 1342 1349"
 
 for fr in $FRAMES; do
   ffmpeg -v error -i "$in" -vf "select=eq(n\,$fr),drawtext=text='f$fr':x=8:y=8:fontsize=20:fontcolor=white:box=1:boxcolor=black@0.6" \
     -frames:v 1 -vsync 0 -y "$out/f_$(printf %04d "$fr").jpg"
 done
 ffmpeg -v error -pattern_type glob -i "$out/f_*.jpg" \
-  -vf "scale=iw*min(1\,320/iw):-2,tile=6x6:padding=4" -frames:v 1 -y "$out/contact_sheet.jpg"
+  -vf "scale=iw*min(1\,320/iw):-2,tile=6x5:padding=4" -frames:v 1 -y "$out/contact_sheet.jpg"
 echo "$out/contact_sheet.jpg"

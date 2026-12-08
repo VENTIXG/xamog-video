@@ -12,10 +12,11 @@
 
 ## Κατάσταση
 
-Η Φάση 1 είναι **μερικώς ολοκληρωμένη**: το project, το χρονολόγιο, οι μεταβάσεις,
-τα effects και οι τίτλοι είναι έτοιμα και ελεγμένα, αλλά **το πραγματικό footage
-δεν έχει ληφθεί** (βλ. `docs/phase1_report.md` και `docs/asset_sources.md`).
-Χωρίς footage δεν αποδίδεται κανένα production preview.
+Ολοκληρώθηκε με **7 πραγματικά πλάνα Pexels** της Σαντορίνης (βλ.
+`docs/asset_sources.md`). Τελικά αρχεία: `output/Santorini_Landscape.mp4` και
+`output/Santorini_Portrait.mp4`. Ο έλεγχος ποιότητας είναι στο
+`docs/Final_Quality_Report.md` και στον φάκελο `qa/`. Η παράδοση γίνεται με
+`bash scripts/package.sh`.
 
 ## Δομή
 
@@ -42,7 +43,7 @@ npm install
 ```
 
 1. Αποθηκεύστε τα πρωτότυπα αρχεία στο `public/assets/footage/original/`
-   με τα ονόματα του `docs/asset_sources.md` (π.χ. `pexels_20307679.mp4`).
+   με τα ονόματα του `docs/asset_sources.md`.
 2. Έλεγχος (ffprobe, αποκωδικοποίηση, contact sheet):
 
 ```bash
@@ -61,10 +62,22 @@ npm run footage:process
 npm run studio
 ```
 
-5. Πλήρη previews μισής ανάλυσης:
+5. Τελικό render, έλεγχος, πακετάρισμα:
 
 ```bash
-npm run previews
+npx remotion render src/index.ts SantoriniLandscape output/Santorini_Landscape.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+```
+
+```bash
+npx remotion render src/index.ts SantoriniPortrait output/Santorini_Portrait.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p
+```
+
+```bash
+bash scripts/qa-final.sh
+```
+
+```bash
+bash scripts/package.sh
 ```
 
 ### Render σε Linux χωρίς κάρτα γραφικών

@@ -27,8 +27,8 @@ for f in "${files[@]}"; do
     video/*|application/octet-stream) ;;
     *) echo "ΑΠΟΡΡΙΨΗ $name: δεν είναι βίντεο ($mime)"; continue ;;
   esac
-  read -r codec w h fps < <(ffprobe -v error -select_streams v:0 \
-    -show_entries stream=codec_name,width,height,r_frame_rate -of csv=p=0:s=' ' "$f")
+  IFS=, read -r codec w h fps < <(ffprobe -v error -select_streams v:0 \
+    -show_entries stream=codec_name,width,height,r_frame_rate -of csv=p=0 "$f")
   dur=$(ffprobe -v error -show_entries format=duration -of csv=p=0 "$f")
   size=$(du -m "$f" | cut -f1)
   if ffmpeg -v error -i "$f" -map 0:v:0 -f null - 2> "$OUT/frames/${name}.decode.log"; then
@@ -47,7 +47,7 @@ for f in "${files[@]}"; do
   done
 done
 
-column -t -s $'\t' "$REPORT"
+cat "$REPORT"
 
 # Contact sheet: μία σειρά ανά αρχείο (4 καρέ), με το όνομα αρχείου
 rows=()
