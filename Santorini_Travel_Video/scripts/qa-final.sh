@@ -43,8 +43,13 @@ for name in Santorini_Landscape Santorini_Portrait; do
   echo "black/freeze events:" | tee -a "$SUMMARY"
   sed 's/^\[[^]]*\] /  /' "$QA/${name}_black_freeze.txt" | tee -a "$SUMMARY"
 
+  # Σύντομα μαύρα καρέ (≥0.04 s = 1 καρέ): αναμένονται μόνο στο μέσο του dip to black και στο fade out
+  echo "short black frames (d=0.04):" | tee -a "$SUMMARY"
+  ffmpeg -v info -i "$f" -vf "blackdetect=d=0.04:pix_th=0.10" -an -f null - 2>&1 \
+    | grep -o "black_start.*" | sed 's/^/  /' | tee -a "$SUMMARY" || true
+
   # Αλλαγές σκηνής (σκληρές κοπές) — υποστηρικτικό στοιχείο
-  ffmpeg -v error -i "$f" -vf "scale=320:-2,select='gt(scene,0.35)',showinfo" -an -f null - 2>&1 \
+  ffmpeg -v info -i "$f" -vf "scale=320:-2,select='gt(scene,0.35)',showinfo" -an -f null - 2>&1 \
     | grep -o "pts_time:[0-9.]*" | sed 's/pts_time:/  scene_change_at=/' | tee -a "$SUMMARY" || true
 
   bash scripts/inspect-render.sh "$f" >/dev/null

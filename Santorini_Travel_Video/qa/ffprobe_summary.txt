@@ -1,0 +1,62 @@
+=== output/Santorini_Landscape.mp4
+size_bytes=111290015
+sha256=a1bee496f82257a106bcb5ee696e80274dadb75630e319e5089b11c827198a4b
+codec_name=h264
+profile=High
+width=1920
+height=1080
+sample_aspect_ratio=1:1
+display_aspect_ratio=16:9
+pix_fmt=yuv420p
+level=40
+color_range=tv
+color_space=bt709
+color_transfer=bt709
+color_primaries=bt709
+field_order=progressive
+r_frame_rate=25/1
+avg_frame_rate=25/1
+bit_rate=16484697
+nb_read_frames=1350
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=54.000000
+audio_streams=0
+pts_delta 0.0400 s x1349
+decode=OK
+black/freeze events:
+short black frames (d=0.04):
+  black_start:37.2 black_end:37.24 black_duration:0.04
+  black_start:53.92 black_end:53.96 black_duration:0.04
+  scene_change_at=18.4
+contact sheet: qa/contact_Santorini_Landscape/contact_sheet.jpg
+=== output/Santorini_Portrait.mp4
+size_bytes=98960283
+sha256=8ac18b5a68c5c06029eb06c8579e96b5234bd740fda7d4d60ba62df97bb8d94b
+codec_name=h264
+profile=High
+width=1080
+height=1920
+sample_aspect_ratio=1:1
+display_aspect_ratio=9:16
+pix_fmt=yuv420p
+level=40
+color_range=tv
+color_space=bt709
+color_transfer=bt709
+color_primaries=bt709
+field_order=progressive
+r_frame_rate=25/1
+avg_frame_rate=25/1
+bit_rate=14658050
+nb_read_frames=1350
+format_name=mov,mp4,m4a,3gp,3g2,mj2
+duration=54.000000
+audio_streams=0
+pts_delta 0.0400 s x1349
+decode=OK
+black/freeze events:
+short black frames (d=0.04):
+  black_start:37.2 black_end:37.24 black_duration:0.04
+  black_start:53.92 black_end:53.96 black_duration:0.04
+  scene_change_at=18.4
+contact sheet: qa/contact_Santorini_Portrait/contact_sheet.jpg
