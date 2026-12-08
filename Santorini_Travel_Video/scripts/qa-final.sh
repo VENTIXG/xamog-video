@@ -20,7 +20,7 @@ for name in Santorini_Landscape Santorini_Portrait; do
     echo "size_bytes=$(stat -c %s "$f")"
     echo "sha256=$(sha256sum "$f" | cut -d' ' -f1)"
     ffprobe -v error -select_streams v:0 -count_frames \
-      -show_entries stream=codec_name,profile,width,height,sample_aspect_ratio,display_aspect_ratio,r_frame_rate,avg_frame_rate,pix_fmt,field_order,nb_read_frames \
+      -show_entries stream=codec_name,profile,width,height,sample_aspect_ratio,display_aspect_ratio,r_frame_rate,avg_frame_rate,pix_fmt,color_range,color_space,color_primaries,color_transfer,field_order,level,bit_rate,nb_read_frames \
       -show_entries format=format_name,duration -of default=nw=1 "$f"
     echo "audio_streams=$(ffprobe -v error -select_streams a -show_entries stream=index -of csv=p=0 "$f" | wc -l)"
   } | tee -a "$SUMMARY"

@@ -3,6 +3,8 @@ import {Config} from '@remotion/cli/config';
 Config.setRspack(true);
 Config.setVideoImageFormat('jpeg');
 Config.setOverwriteOutput(true);
+// bt709 / limited range → yuv420p (χωρίς αυτό η έξοδος βγαίνει yuvj420p λόγω JPEG καρέ)
+Config.setColorSpace('bt709');
 Config.setDefaultPremountInSeconds(2);
 
 // Τα effects χρειάζονται WebGL/WebGPU κατά το render.

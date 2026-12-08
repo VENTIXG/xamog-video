@@ -34,4 +34,6 @@
 - Το έτοιμο `vignette()` του @remotion/effects βγάζει μαύρο σε κάθε backend εδώ·
   γι' αυτό υπάρχει το `src/effects/softVignette.ts` (Canvas 2D).
 - Full render 1920×1080 με πραγματικό 4K footage: ~50 λεπτά ανά σύνθεση (4 πυρήνες).
+- Το `remotion.config.ts` ορίζει `setColorSpace('bt709')`· χωρίς αυτό η έξοδος βγαίνει yuvj420p
+  (full range) αντί για yuv420p.
 - Οι πηγές 24 fps επιταχύνονται σε 25 fps (setpts) — όχι διπλά καρέ· η πηγή 60 fps → 50 fps για slow motion 0.5×.
